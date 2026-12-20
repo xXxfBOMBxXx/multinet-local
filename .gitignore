@@ -1,0 +1,6 @@
+/target/
+/ui/dist/
+/ui/node_modules/
+*.part
+*.mnet-state.json
+__pycache__/ /dist/

@@ -1,0 +1,80 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+license = "MIT OR Apache-2.0"
+authors = ["MultiNet Local contributors"]
+
+[workspace.dependencies]
+multinet-core = { path = "crates/multinet-core" }
+multinet-engine = { path = "crates/multinet-engine" }
+multinet-proxy = { path = "crates/multinet-proxy" }
+multinet-ipc = { path = "crates/multinet-ipc" }
+
+tokio = { version = "1.54", features = ["full"] }
+tokio-util = { version = "0.7", features = ["rt"] }
+hyper = { version = "1.13", features = ["http1", "client", "server"] }
+hyper-util = { version = "0.1.22", features = ["tokio", "client-legacy", "client-pool", "http1", "service"] }
+hyper-tls = { version = "0.6" }
+native-tls = "0.2.18"
+tokio-native-tls = "0.3.1"
+socket2 = { version = "0.6.7", features = ["all"] }
+tower-service = "0.3"
+http = "1"
+http-body-util = { version = "0.1", features = ["channel"] }
+bytes = "1"
+futures = "0.3"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "1.2"
+uuid = { version = "1.29", features = ["v4"] }
+time = { version = "0.3.55", features = ["formatting", "parsing", "macros"] }
+thiserror = "2"
+anyhow = "1"
+tracing = "0.1.45"
+tracing-subscriber = { version = "0.3.24", features = ["env-filter", "fmt"] }
+tracing-appender = { version = "0.2.6" }
+rand = "0.10"
+parking_lot = "0.12"
+pin-project-lite = "0.2"
+libc = "0.2"
+sha2 = "0.11"
+hex = "0.4"
+base64 = "0.22"
+dirs = "7"
+clap = { version = "4.6", features = ["derive"] }
+
+# Target-specific use lives in each crate's [target.'cfg(windows)'.dependencies].
+windows-sys = { version = "0.101", features = [
+  "Win32_Foundation",
+  "Win32_NetworkManagement_IpHelper",
+  "Win32_NetworkManagement_Ndis",
+  "Win32_Networking_WinSock",
+  "Win32_NetworkManagement_NetManagement",
+  "Win32_Security",
+  "Win32_Security_Cryptography",
+  "Win32_Security_Authorization",
+  "Win32_System_Threading",
+  "Win32_System_IO",
+  "Win32_System_Pipes",
+  "Win32_System_Registry",
+  "Win32_System_SystemInformation",
+  "Win32_System_WindowsProgramming",
+  "Win32_Storage_FileSystem",
+  "Win32_UI_Shell",
+] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 4
+strip = "symbols"
+panic = "unwind"
+
+[profile.dev]
+# Lighter debug info keeps link memory low on small machines.
+debug = "line-tables-only"

@@ -1,0 +1,107 @@
+2026-12-19T20:40:49.153290Z  WARN config file is readable by other users (mode 0664); saving it will tighten permissions
+2026-12-19T20:40:49.153409Z  INFO multinetd starting version="0.1.0" capabilities=root, SO_BINDTODEVICE, ICMP ping unavailable (TCP probes only)
+multinetd 0.1.0 on 127.0.0.1:17991 (pid 292543)
+Web UI: http://127.0.0.1:17991/?token=<redacted>
+CLI:   multinetctl status
+2026-12-19T20:40:49.155322Z  INFO path discovered path=Virtual 1 interface=eth-wan1 enabled=true independence=Independent
+2026-12-19T20:40:49.155339Z  INFO path discovered path=Virtual 2 interface=eth-wan2 enabled=true independence=Independent
+2026-12-19T20:41:09.501756Z  INFO download started url=http://203.0.113.10:8000/lab/file.bin?size=536870912 range=true total=Some(536870912)
+2026-12-19T20:41:15.589584Z  WARN stalled chunk cancelled; it will be re-issued on another path
+2026-12-19T20:41:15.589615Z  WARN stalled chunk cancelled; it will be re-issued on another path
+2026-12-19T20:42:16.131150Z  WARN stalled chunk cancelled; it will be re-issued on another path
+2026-12-19T20:42:16.199155Z  WARN stalled chunk cancelled; it will be re-issued on another path
+2026-12-19T20:42:16.200124Z  WARN stalled chunk cancelled; it will be re-issued on another path
+2026-12-19T20:42:16.200158Z  WARN stalled chunk cancelled; it will be re-issued on another path
+2026-12-19T20:42:16.200165Z  WARN stalled chunk cancelled; it will be re-issued on another path
+2026-12-19T20:42:16.432074Z  WARN stalled chunk cancelled; it will be re-issued on another path
+2026-12-19T20:42:16.464825Z  WARN stalled chunk cancelled; it will be re-issued on another path
+2026-12-19T20:42:16.488250Z  WARN stalled chunk cancelled; it will be re-issued on another path
+2026-12-19T20:42:16.488319Z  WARN stalled chunk cancelled; it will be re-issued on another path
+2026-12-19T20:42:16.488329Z  WARN stalled chunk cancelled; it will be re-issued on another path
+2026-12-19T20:42:16.488587Z  WARN stalled chunk cancelled; it will be re-issued on another path
+2026-12-19T20:42:16.488598Z  WARN stalled chunk cancelled; it will be re-issued on another path
+2026-12-19T20:42:16.488604Z  WARN stalled chunk cancelled; it will be re-issued on another path
+2026-12-19T20:42:16.488609Z  WARN stalled chunk cancelled; it will be re-issued on another path
+2026-12-19T20:42:16.488614Z  WARN stalled chunk cancelled; it will be re-issued on another path
+2026-12-19T20:42:16.488618Z  WARN stalled chunk cancelled; it will be re-issued on another path
+2026-12-19T20:42:16.488623Z  WARN stalled chunk cancelled; it will be re-issued on another path
+2026-12-19T20:42:16.488627Z  WARN stalled chunk cancelled; it will be re-issued on another path
+2026-12-19T20:42:16.488634Z  WARN stalled chunk cancelled; it will be re-issued on another path
+2026-12-19T20:42:16.488639Z  WARN stalled chunk cancelled; it will be re-issued on another path
+2026-12-19T20:42:16.488643Z  WARN stalled chunk cancelled; it will be re-issued on another path
+2026-12-19T20:42:16.488648Z  WARN stalled chunk cancelled; it will be re-issued on another path
+2026-12-19T20:42:16.488652Z  WARN stalled chunk cancelled; it will be re-issued on another path
+2026-12-19T20:42:16.488657Z  WARN stalled chunk cancelled; it will be re-issued on another path
+2026-12-19T20:42:16.488663Z  WARN stalled chunk cancelled; it will be re-issued on another path
+2026-12-19T20:42:16.488668Z  WARN stalled chunk cancelled; it will be re-issued on another path
+2026-12-19T20:42:16.488673Z  WARN stalled chunk cancelled; it will be re-issued on another path
+2026-12-19T20:42:16.488677Z  WARN stalled chunk cancelled; it will be re-issued on another path
+2026-12-19T20:42:16.488682Z  WARN stalled chunk cancelled; it will be re-issued on another path
+2026-12-19T20:42:16.488687Z  WARN stalled chunk cancelled; it will be re-issued on another path
+2026-12-19T20:42:16.488693Z  WARN stalled chunk cancelled; it will be re-issued on another path
+2026-12-19T20:42:16.488697Z  WARN stalled chunk cancelled; it will be re-issued on another path
+2026-12-19T20:42:16.488702Z  WARN stalled chunk cancelled; it will be re-issued on another path
+2026-12-19T20:42:16.488725Z  WARN stalled chunk cancelled; it will be re-issued on another path
+2026-12-19T20:42:16.488729Z  WARN stalled chunk cancelled; it will be re-issued on another path
+2026-12-19T20:42:16.488732Z  WARN stalled chunk cancelled; it will be re-issued on another path
+2026-12-19T20:42:16.488737Z  WARN stalled chunk cancelled; it will be re-issued on another path
+2026-12-19T20:42:16.488833Z  WARN stalled chunk cancelled; it will be re-issued on another path
+2026-12-19T20:42:16.488840Z  WARN stalled chunk cancelled; it will be re-issued on another path
+2026-12-19T20:42:16.488843Z  WARN stalled chunk cancelled; it will be re-issued on another path
+2026-12-19T20:42:16.488847Z  WARN stalled chunk cancelled; it will be re-issued on another path
+2026-12-19T20:42:16.488850Z  WARN stalled chunk cancelled; it will be re-issued on another path
+2026-12-19T20:42:16.488855Z  WARN stalled chunk cancelled; it will be re-issued on another path
+2026-12-19T20:42:16.488859Z  WARN stalled chunk cancelled; it will be re-issued on another path
+2026-12-19T20:42:16.488862Z  WARN stalled chunk cancelled; it will be re-issued on another path
+2026-12-19T20:42:16.488866Z  WARN stalled chunk cancelled; it will be re-issued on another path
+2026-12-19T20:42:16.488869Z  WARN stalled chunk cancelled; it will be re-issued on another path
+2026-12-19T20:42:16.488873Z  WARN stalled chunk cancelled; it will be re-issued on another path
+2026-12-19T20:42:16.488877Z  WARN stalled chunk cancelled; it will be re-issued on another path
+2026-12-19T20:42:16.488881Z  WARN stalled chunk cancelled; it will be re-issued on another path
+2026-12-19T20:42:16.488884Z  WARN stalled chunk cancelled; it will be re-issued on another path
+2026-12-19T20:42:16.488888Z  WARN stalled chunk cancelled; it will be re-issued on another path
+2026-12-19T20:42:16.488891Z  WARN stalled chunk cancelled; it will be re-issued on another path
+2026-12-19T20:42:16.488895Z  WARN stalled chunk cancelled; it will be re-issued on another path
+2026-12-19T20:42:16.488900Z  WARN stalled chunk cancelled; it will be re-issued on another path
+2026-12-19T20:42:16.488903Z  WARN stalled chunk cancelled; it will be re-issued on another path
+2026-12-19T20:42:16.488907Z  WARN stalled chunk cancelled; it will be re-issued on another path
+2026-12-19T20:42:16.488910Z  WARN stalled chunk cancelled; it will be re-issued on another path
+2026-12-19T20:42:16.488915Z  WARN stalled chunk cancelled; it will be re-issued on another path
+2026-12-19T20:42:16.488918Z  WARN stalled chunk cancelled; it will be re-issued on another path
+2026-12-19T20:42:16.488923Z  WARN stalled chunk cancelled; it will be re-issued on another path
+2026-12-19T20:42:16.488926Z  WARN stalled chunk cancelled; it will be re-issued on another path
+2026-12-19T20:42:16.488930Z  WARN stalled chunk cancelled; it will be re-issued on another path
+2026-12-19T20:42:16.488933Z  WARN stalled chunk cancelled; it will be re-issued on another path
+2026-12-19T20:42:16.488937Z  WARN stalled chunk cancelled; it will be re-issued on another path
+2026-12-19T20:42:16.488940Z  WARN stalled chunk cancelled; it will be re-issued on another path
+2026-12-19T20:42:16.488945Z  WARN stalled chunk cancelled; it will be re-issued on another path
+2026-12-19T20:42:16.488953Z  WARN stalled chunk cancelled; it will be re-issued on another path
+2026-12-19T20:42:16.488957Z  WARN stalled chunk cancelled; it will be re-issued on another path
+2026-12-19T20:42:16.488962Z  WARN stalled chunk cancelled; it will be re-issued on another path
+2026-12-19T20:42:16.488966Z  WARN stalled chunk cancelled; it will be re-issued on another path
+2026-12-19T20:42:16.488969Z  WARN stalled chunk cancelled; it will be re-issued on another path
+2026-12-19T20:42:16.488973Z  WARN stalled chunk cancelled; it will be re-issued on another path
+2026-12-19T20:42:16.488976Z  WARN stalled chunk cancelled; it will be re-issued on another path
+2026-12-19T20:42:16.488980Z  WARN stalled chunk cancelled; it will be re-issued on another path
+2026-12-19T20:42:16.488983Z  WARN stalled chunk cancelled; it will be re-issued on another path
+2026-12-19T20:42:16.489005Z  WARN stalled chunk cancelled; it will be re-issued on another path
+2026-12-19T20:42:16.489010Z  WARN stalled chunk cancelled; it will be re-issued on another path
+2026-12-19T20:42:16.489018Z  WARN stalled chunk cancelled; it will be re-issued on another path
+2026-12-19T20:42:16.489023Z  WARN stalled chunk cancelled; it will be re-issued on another path
+2026-12-19T20:42:16.489027Z  WARN stalled chunk cancelled; it will be re-issued on another path
+2026-12-19T20:42:16.489030Z  WARN stalled chunk cancelled; it will be re-issued on another path
+2026-12-19T20:42:16.489033Z  WARN stalled chunk cancelled; it will be re-issued on another path
+2026-12-19T20:42:16.489036Z  WARN stalled chunk cancelled; it will be re-issued on another path
+2026-12-19T20:42:16.489041Z  WARN stalled chunk cancelled; it will be re-issued on another path
+2026-12-19T20:42:16.489044Z  WARN stalled chunk cancelled; it will be re-issued on another path
+2026-12-19T20:42:16.489048Z  WARN stalled chunk cancelled; it will be re-issued on another path
+2026-12-19T20:42:16.489051Z  WARN stalled chunk cancelled; it will be re-issued on another path
+2026-12-19T20:42:16.489054Z  WARN stalled chunk cancelled; it will be re-issued on another path
+2026-12-19T20:42:16.489132Z  WARN stalled chunk cancelled; it will be re-issued on another path
+2026-12-19T20:42:16.489138Z  WARN stalled chunk cancelled; it will be re-issued on another path
+2026-12-19T20:42:16.489142Z  WARN stalled chunk cancelled; it will be re-issued on another path
+2026-12-19T20:42:16.489145Z  WARN stalled chunk cancelled; it will be re-issued on another path
+2026-12-19T20:42:16.489148Z  WARN stalled chunk cancelled; it will be re-issued on another path
+2026-12-19T20:42:16.489152Z  WARN stalled chunk cancelled; it will be re-issued on another path
+2026-12-19T20:42:16.489155Z  WARN stalled chunk cancelled; it will be re-issued on another path
+2026-12-19T20:42:36.325314Z  INFO download completed target=/tmp/multinet-lab.OCvOYx/out/file.bin bytes=536870912

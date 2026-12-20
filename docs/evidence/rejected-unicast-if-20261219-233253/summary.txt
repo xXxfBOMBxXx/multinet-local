@@ -1,0 +1,22 @@
+== capabilities (MULTINET_BIND=index) ==
+== exit address seen through the pinned path ==
+mac-105a95e71878         ["86.38.98.67"]
+== reference: system default route ==
+86.38.98.67
+
+== SOCKS5 via 127.0.0.1:11080 ==
+86.38.98.67
+== HTTP CONNECT via 127.0.0.1:13128 ==
+Use CONNECT; absolute-form HTTP proxying is not supported.== engine download (rc=0) ==
+probing        0.0%  0 B / ?   0 B/s   
+probing        0.0%  0 B / ?   0 B/s   
+downloading    0.0%  0 B / 29 B   0 B/s   
+completed    100.0%  29 B / 29 B   0 B/s   
+dl-91c6fcfe6616865a0001  completed    100.0%  29 B / 29 B  0 B/s  range=true  chunks=1
+    /home/fbomb/.zcode/workspace/default/.boot/live/dl2/ls-lR.gz
+    Wi-Fi                  100.0%          29 B         0 B/s  peak-single        0 B/s  chunks=1 errors=0
+    sum of single-connection speeds: 0 B/s   aggregate: 0 B/s
+== kernel rx counters during the download (independent of the daemon) ==
+   wlx105a95e71878    +   0.01 MiB
+   xray_tun           +   0.00 MiB
+   file on disk: 29 bytes, sha256 a4ce445bc759feda… (mirror regenerates this file; integrity is proven in the lab)

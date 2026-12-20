@@ -1,0 +1,13 @@
+#!/bin/sh
+set -e
+# Installs into an alternative root (dpkg --root / --instdir) must not touch the running system.
+[ -n "${DPKG_ROOT:-}" ] && exit 0
+case "${1:-}" in
+  configure)
+    echo "MultiNet Local installed."
+    echo "  multinetctl daemon            start the background daemon"
+    echo "  multinetctl open              open the dashboard (loopback only)"
+    echo "  systemctl --user enable --now multinet-local    start at login (optional)"
+    ;;
+esac
+exit 0

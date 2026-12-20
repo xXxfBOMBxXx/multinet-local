@@ -1,0 +1,11 @@
+routing=policy fault=gateway size=536870912 bytes binaries=target/release kernel=7.0.0-44-generic date=2026-12-20T00:56:57+03:30
+interface byte counters (kernel /sys, measured independently of the daemon):
+  WAN1 total 145.4 MiB | before fault 30.6 MiB | after restore 107.7 MiB | peak 20.6 MiB/s
+  WAN2 total 369.2 MiB | before fault 58.1 MiB | after restore 224.7 MiB | peak 37.6 MiB/s
+  file 512.0 MiB | download rc=0
+CHECK multi-path (each WAN carried >10% of the file): PASS
+CHECK failover (download completed despite the fault): PASS
+CHECK rejoin (WAN1 carried data again after restore): PASS
+CHECK integrity (sha256 equals deterministic lab content): PASS
+   expected d7130398c7cf73b27e1fdd3c7029ef632f44d0adf0678be32e515bb1d5616ccb
+   actual   d7130398c7cf73b27e1fdd3c7029ef632f44d0adf0678be32e515bb1d5616ccb

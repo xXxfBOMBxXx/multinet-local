@@ -1,0 +1,10 @@
+2026-12-19T20:20:11.208202Z  INFO multinetd starting version="0.1.0" capabilities=unprivileged user, SO_BINDTODEVICE disabled (MULTINET_BIND=none): no interface pinning, ICMP ping unavailable (TCP probes only)
+2026-12-19T20:20:11.210825Z  INFO path discovered path=Wi-Fi interface=wlx105a95e71878 enabled=true independence=Independent
+2026-12-19T20:20:11.210849Z  INFO path discovered path=Tunnel interface=xray_tun enabled=false independence=TunnelOverUnknownLink
+multinetd 0.1.0 on 127.0.0.1:17996 (pid 281910)
+Web UI: http://127.0.0.1:17996/?token=<redacted>
+CLI:   multinetctl status
+2026-12-19T20:20:11.222730Z  INFO proxy listening socks=Some(Ok(127.0.0.1:11080)) http=Some(Ok(127.0.0.1:13128)) policy=Auto
+2026-12-19T20:20:21.299250Z  WARN no healthy path could reach the target target=checkip.amazonaws.com:80 reply=5
+2026-12-19T20:20:21.815644Z  INFO shutting down
+2026-12-19T20:20:21.815672Z  INFO proxy stopped

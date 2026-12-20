@@ -1,0 +1,22 @@
+== capabilities (from the API) ==
+{"bind_to_device":true,"bind_to_index":false,"icmp_ping":false,"can_manage_routing":false,"raw_privilege":false,"running_as_root":false,"summary":"unprivileged user, SO_BINDTODEVICE, ICMP ping unavailable (TCP probes only)"}
+
+== exit address through the pinned path ==
+mac-105a95e71878         ["2.177.35.21"]
+== reference: system default route ==
+86.38.98.67
+
+== SOCKS5 127.0.0.1:11080 (https target) ==
+2.177.35.21
+== HTTP CONNECT 127.0.0.1:13128 (https target) ==
+2.177.35.21
+== engine download (rc=0) ==
+completed    100.0%  39.0 MiB / 39.0 MiB   128.8 KiB/s   
+dl-13ff1e57b6fbac3c0001  completed    100.0%  39.0 MiB / 39.0 MiB  128.8 KiB/s  range=true  chunks=40
+    /home/fbomb/.zcode/workspace/default/.boot/live/dl3/ls-lR.gz
+    Wi-Fi                  100.0%      39.0 MiB   158.9 KiB/s  peak-single  348.5 KiB/s  chunks=40 errors=0
+    sum of single-connection speeds: 348.5 KiB/s   aggregate: 128.8 KiB/s
+== kernel rx counters during the download (independent of the daemon) ==
+   wlx105a95e71878    +   48.67 MiB
+   xray_tun           +    6.86 MiB
+   file on disk: 40907896 bytes

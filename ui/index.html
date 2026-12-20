@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>MultiNet Local</title>
+<style>
+:root{--bg:#0e1116;--panel:#161b23;--panel2:#1d2430;--line:#2a3342;--text:#e6ebf2;--muted:#8d99ab;--accent:#4cc9f0;--ok:#2dd4bf;--warn:#fbbf24;--bad:#f87171;--idle:#64748b;--radius:14px;font-family:Inter,system-ui,"Segoe UI",Vazirmatn,Tahoma,sans-serif;font-size:14px}
+:root.light{--bg:#f4f6fa;--panel:#ffffff;--panel2:#eef2f7;--line:#d9e0ea;--text:#111827;--muted:#5b6675}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);line-height:1.45}
+header{display:flex;align-items:center;gap:12px;padding:14px 22px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+header h1{font-size:18px;margin:0;letter-spacing:.2px;display:flex;align-items:center;gap:10px}
+.logo{width:28px;height:28px;border-radius:8px;background:conic-gradient(from 200deg,var(--accent),#7c3aed,var(--ok),var(--accent))}
+.spacer{flex:1}
+select,button,input{font:inherit;color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+button{cursor:pointer}button:hover{border-color:var(--accent)}button.primary{background:var(--accent);color:#06202b;border-color:transparent;font-weight:600}
+button.danger{color:var(--bad)}
+main{max-width:1280px;margin:0 auto;padding:18px 22px 60px;display:grid;gap:16px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.hero{display:grid;grid-template-columns:260px 1fr;gap:16px;align-items:center}
+.big{font-size:40px;font-weight:700;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
+.sub{color:var(--muted);font-size:12px}
+canvas{width:100%;height:120px;display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px;display:grid;gap:6px}
+.card.off{opacity:.6}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.title{font-weight:600;font-size:15px}
+.muted{color:var(--muted)}
+.chip{font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);background:var(--panel2)}
+.chip.up{color:var(--ok);border-color:var(--ok)}.chip.degraded{color:var(--warn);border-color:var(--warn)}.chip.down{color:var(--bad);border-color:var(--bad)}.chip.unknown,.chip.disabled,.chip.excluded{color:var(--idle)}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;font-size:12.5px}
+.kv b{font-weight:600;font-variant-numeric:tabular-nums}
+.kv span{color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--muted);font-weight:500}
+.bar{height:8px;background:var(--panel2);border-radius:6px;overflow:hidden}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--ok));width:0;transition:width .4s}
+.share{display:flex;height:8px;border-radius:6px;overflow:hidden;background:var(--panel2)}
+.share>i{display:block;height:100%}
+.notice{padding:40px;text-align:center;color:var(--muted)}
+.code{font-family:ui-monospace,Menlo,monospace;font-size:12px;background:var(--panel2);padding:2px 6px;border-radius:6px}
+h2{font-size:15px;margin:0 0 10px;display:flex;align-items:center;gap:10px}
+h2 .muted{font-weight:400}
+form{display:flex;gap:8px;flex-wrap:wrap}
+form input[type=url]{flex:1;min-width:260px}
+.toggle{position:relative;width:38px;height:22px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);cursor:pointer;padding:0}
+.toggle:after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:var(--muted);transition:transform .2s,background .2s}
+.toggle.on{background:rgba(76,201,240,.25);border-color:var(--accent)}.toggle.on:after{transform:translateX(16px);background:var(--accent)}
+html[lang=fa]{font-family:Vazirmatn,IRANSans,"Segoe UI",Tahoma,sans-serif}
+html[dir=rtl] .spacer{flex:1}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+</style>
+</head>
+<body>
+<header>
+  <h1><span class="logo"></span><span data-i="title">MultiNet Local</span> <span class="muted" id="ver"></span></h1>
+  <span class="spacer"></span>
+  <span class="muted" data-i="policy">Policy</span>
+  <select id="policy">
+    <option value="auto">Auto</option><option value="balanced">Balanced</option>
+    <option value="max_throughput">Max throughput</option><option value="lowest_latency">Lowest latency</option>
+  </select>
+  <button id="proxyBtn" class="primary"></button>
+  <select id="lang"><option value="en">English</option><option value="fa">فارسی</option></select>
+  <button id="theme" title="theme">◐</button>
+</header>
+<main id="main">
+  <div id="gate" class="notice" hidden></div>
+  <div id="content" hidden>
+  <section class="panel hero">
+    <div>
+      <div class="muted" data-i="total">Total throughput</div>
+      <div class="big" id="total">0 B/s</div>
+      <div class="muted" id="totalSub"></div>
+    </div>
+    <canvas id="chart" width="900" height="140"></canvas>
+  </section>
+
+  <section>
+    <h2><span data-i="paths">Internet paths</span> <span class="muted" id="pathsCount"></span></h2>
+    <div id="paths" class="grid"></div>
+  </section>
+
+  <section class="panel">
+    <h2><span data-i="proxy">Local proxy</span> <span class="chip" id="proxyState">—</span> <span class="muted" id="proxyAuth"></span></h2>
+    <div class="row" id="proxyAddr" style="margin-bottom:8px"></div>
+    <table><thead><tr><th data-i="proto">Proto</th><th data-i="dest">Destination</th><th data-i="via">Via path</th><th>↓</th><th>↑</th></tr></thead><tbody id="conns"></tbody></table>
+  </section>
+
+  <section class="panel">
+    <h2><span data-i="downloads">Downloads</span> <span class="muted" data-i="rangeNote">segmented across paths when the server supports Range</span></h2>
+    <form id="dlForm">
+      <input type="url" id="dlUrl" placeholder="https://example.com/file.iso" required>
+      <input type="text" id="dlTarget" placeholder="" style="min-width:200px">
+      <button class="primary" data-i="add">Add download</button>
+    </form>
+    <div id="dlList" style="display:grid;gap:10px;margin-top:12px"></div>
+  </section>
+
+  <section class="panel">
+    <h2 data-i="about">About</h2>
+    <div class="kv" id="about"></div>
+    <p class="muted" data-i="honest"></p>
+  </section>
+  </div>
+</main>
+<footer data-i="footer">No telemetry. Loopback only. Your traffic never leaves your machine except through your own connections.</footer>
+<script>
+const T={
+ en:{title:"MultiNet Local",policy:"Policy",total:"Total throughput",paths:"Internet paths",proxy:"Local proxy",proto:"Proto",dest:"Destination",via:"Via path",downloads:"Downloads",rangeNote:"segmented across paths when the server supports Range",add:"Add download",target:"target file (optional)",about:"About",footer:"No telemetry. Loopback only. Your traffic never leaves your machine except through your own connections.",honest:"MultiNet Local is a link-aware segmented downloader, a multipath proxy and a failover layer. It cannot bond a single TCP stream: that needs a cooperating endpoint on the far side.",proxyOn:"Start proxy",proxyOff:"Stop proxy",running:"running",stopped:"stopped",auth:"auth",noAuth:"no auth",active:"active",noConns:"No active connections",noPaths:"No usable internet path found",excluded:"excluded",disabled:"disabled",enabled:"enabled",latency:"latency",jitter:"jitter",loss:"loss",speed:"speed",gateway:"gateway",ip:"IP",indep:"independence",sharedGw:"shares a router with another path",tunnel:"tunnel: carrier link unverified",unknown:"unknown",independent:"independent",noToken:"This UI needs the daemon link. Run ",state_up:"Up",state_degraded:"Degraded",state_down:"Down",state_unknown:"Checking",pause:"Pause",resume:"Resume",cancel:"Cancel",single:"single-connection",aggregate:"aggregate",caps:"privileges",config:"config",uptime:"uptime",exitIp:"Exit IP",check:"Check",state_completed:"completed",state_failed:"failed",state_cancelled:"cancelled",state_queued:"queued",state_probing:"probing",state_paused:"paused",state_downloading:"downloading",chunks:"chunks",theme:"Theme",lang:"Language"},
+ fa:{title:"MultiNet Local",policy:"سیاست",total:"سرعت کل",paths:"مسیرهای اینترنت",proxy:"پراکسی محلی",proto:"پروتکل",dest:"مقصد",via:"از مسیر",downloads:"دانلودها",rangeNote:"وقتی سرور Range پشتیبانی کند، بین مسیرها تقسیم می‌شود",add:"افزودن دانلود",target:"فایل مقصد (اختیاری)",about:"درباره",footer:"بدون Telemetry. فقط loopback. ترافیک شما جز از طریق اتصال‌های خودتان از این ماشین خارج نمی‌شود.",honest:"MultiNet Local یک دانلودر چندبخشیِ آگاه از لینک، پراکسی چندمسیره و لایه Failover است. یک جریان TCP واحد را Bond نمی‌کند؛ این کار به endpoint هم‌کار در سمت مقابل نیاز دارد.",proxyOn:"راه‌اندازی پراکسی",proxyOff:"توقف پراکسی",running:"در حال اجرا",stopped:"متوقف",auth:"با احراز هویت",noAuth:"بدون احراز هویت",active:"فعال",noConns:"اتصال فعالی نیست",noPaths:"هیچ مسیر اینترنت قابل استفاده‌ای پیدا نشد",excluded:"مستثنا",disabled:"غیرفعال",enabled:"فعال",latency:"تاخیر",jitter:"جیتر",loss:"اتلاف",speed:"سرعت",gateway:"دروازه",ip:"IP",indep:"استقلال",sharedGw:"روتر را با مسیر دیگری شریک است",tunnel:"تونل: لینک زیرین تأیید نشده",unknown:"نامشخص",independent:"مستقل",noToken:"این رابط به لینک daemon نیاز دارد. اجرا کنید: ",state_up:"سالم",state_degraded:"ضعیف",state_down:"قطع",state_unknown:"در حال بررسی",pause:"توقف موقت",resume:"ادامه",cancel:"لغو",single:"تک‌اتصالی",aggregate:"تجمیعی",caps:"دسترسی‌ها",config:"پیکربندی",uptime:"زمان اجرا",exitIp:"IP خروجی",check:"بررسی",state_completed:"کامل شد",state_failed:"ناموفق",state_cancelled:"لغو شد",state_queued:"در صف",state_probing:"در حال بررسی",state_paused:"متوقف",state_downloading:"در حال دانلود",chunks:"بخش‌ها",theme:"تم",lang:"زبان"}
+};
+let lang=localStorage.getItem('mn_lang')||(navigator.language&&navigator.language.startsWith('fa')?'fa':'en');
+const $=s=>document.querySelector(s);
+const t=k=>T[lang][k]||T.en[k]||k;
+const COLORS=['#4cc9f0','#2dd4bf','#f472b6','#fbbf24','#a78bfa','#34d399','#fb7185','#60a5fa'];
+let token=new URLSearchParams(location.search).get('token')||localStorage.getItem('mn_token');
+if(token)localStorage.setItem('mn_token',token);
+let hist=[],histMax=120,overview=null;
+function applyLang(){document.documentElement.lang=lang;document.documentElement.dir=lang==='fa'?'rtl':'ltr';document.querySelectorAll('[data-i]').forEach(e=>{if(e.tagName==='INPUT'&&e.placeholder!==undefined&&e.id==='dlTarget')e.placeholder=t('target');else e.textContent=t(e.dataset.i)});$('#dlTarget').placeholder=t('target');$('#lang').value=lang;render()}
+async function api(m,p,b){const r=await fetch(p,{method:m,headers:{'Authorization':'Bearer '+token,'Content-Type':'application/json'},body:b?JSON.stringify(b):undefined});let j=null;try{j=await r.json()}catch(e){}if(!r.ok)throw new Error((j&&j.error)||('HTTP '+r.status));return j}
+function fmtBytes(b){b=+b||0;const u=['B','KiB','MiB','GiB','TiB'];let i=0;while(b>=1024&&i<u.length-1){b/=1024;i++}return (i?b.toFixed(1):b.toFixed(0))+' '+u[i]}
+function fmtRate(v){return fmtBytes(v)+'/s'}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function chip(state){const map={up:'up',degraded:'degraded',down:'down',unknown:'unknown'};const cls=map[state]||'unknown';return `<span class="chip ${cls}">${esc(t('state_'+state)||esc(state))}</span>`}
+function renderPaths(){const box=$('#paths');const paths=(overview&&overview.paths)||[];box.innerHTML='';if(!paths.length){box.innerHTML=`<div class="muted">${esc(t('noPaths'))}</div>`;return}
+ const usable=paths.filter(p=>!p.exclusion&&p.enabled).length;$('#pathsCount').textContent=`${usable}/${paths.length}`;
+ paths.forEach((p,i)=>{const m=p.metrics||{},c=p.counters||{},itf=p.interface||{};const color=COLORS[i%COLORS.length];const off=p.exclusion||!p.enabled;
+  const status=p.exclusion?`<span class="chip excluded">${esc(t('excluded'))}: ${esc(p.exclusion)}</span>`:(p.enabled?chip(m.state):`<span class="chip disabled">${esc(t('disabled'))}</span>`);
+  const indep=p.independence==='shared_gateway'?t('sharedGw'):p.independence==='tunnel_over_unknown_link'?t('tunnel'):p.independence==='independent'?t('independent'):t('unknown');
+  const ip=(itf.addrs||[]).map(a=>a.addr).filter(a=>!/^(fe80|fd|fc)/.test(a)).join(', ')||'—';
+  const gw=(itf.gateways||[]).join(', ')||'—';
+  const el=document.createElement('div');el.className='card'+(off?' off':'');el.innerHTML=`
+   <div class="row"><b class="title" style="color:${color}">●</b><span class="title">${esc(p.label)}</span><span class="chip">${esc(itf.kind)}</span><span class="spacer"></span>${status}</div>
+   <div class="muted code">${esc(itf.name)}${itf.driver?' · '+esc(itf.driver):''}${itf.mac?' · '+esc(itf.mac):''}</div>
+   <div class="kv">
+     <div><span>${esc(t('speed'))}</span><br><b>${fmtRate(p.rx_bps)}</b></div>
+     <div><span>${esc(t('latency'))}</span><br><b>${m.latency_ms==null?'—':m.latency_ms.toFixed(0)+' ms'}</b></div>
+     <div><span>${esc(t('loss'))}</span><br><b>${((m.packet_loss||0)*100).toFixed(0)}%</b></div>
+     <div><span>${esc(t('jitter'))}</span><br><b>${m.jitter_ms==null?'—':m.jitter_ms.toFixed(1)+' ms'}</b></div>
+     <div><span>${esc(t('ip'))}</span><br><b>${esc(ip)}</b></div>
+     <div><span>${esc(t('gateway'))}</span><br><b>${esc(gw)}</b></div>
+     <div style="grid-column:1/-1"><span>${esc(t('indep'))}</span>: ${esc(indep)}</div>
+     <div><span>↓</span> <b>${fmtBytes(c.rx_bytes||0)}</b></div>
+     <div><span>↑</span> <b>${fmtBytes(c.tx_bytes||0)}</b></div>
+   </div>
+   ${p.exclusion?'':`<div class="row"><span class="muted">${esc(t('enabled'))}</span><button class="toggle ${p.enabled?'on':''}" data-toggle="${esc(p.id)}" aria-label="toggle"></button></div>`}`;
+  box.appendChild(el)});
+ box.querySelectorAll('[data-toggle]').forEach(b=>b.onclick=()=>api('POST',`/api/v1/paths/${b.dataset.toggle}/toggle`,{enabled:!b.classList.contains('on')}).then(poll).catch(e=>alert(e.message)))}
+function renderProxy(){const s=overview&&overview.proxy;const st=$('#proxyState');if(!s){st.textContent=t('stopped');st.className='chip';$('#proxyAddr').innerHTML='';$('#conns').innerHTML='';$('#proxyAuth').textContent='';$('#proxyBtn').textContent=t('proxyOn');return}
+ st.textContent=t('running');st.className='chip up';$('#proxyBtn').textContent=t('proxyOff');
+ $('#proxyAuth').textContent=s.auth_required?t('auth'):t('noAuth');
+ $('#proxyAddr').innerHTML=`<span class="code">socks5://${esc(s.listen)}:${s.socks_port}</span><span class="code">http://${esc(s.listen)}:${s.http_port}</span><span class="muted">${esc(t('active'))}: ${s.active_connections}</span>`;
+ const rows=(s.conns||[]).slice(0,30).map(c=>`<tr><td>${esc(c.proto)}</td><td class="code">${esc(c.target)}</td><td>${esc(c.label)}</td><td>${fmtBytes(c.rx_bytes)}</td><td>${fmtBytes(c.tx_bytes)}</td></tr>`).join('');
+ $('#conns').innerHTML=rows||`<tr><td colspan="5" class="muted">${esc(t('noConns'))}</td></tr>`}
+function renderDownloads(){const list=(overview&&overview.downloads)||[];const box=$('#dlList');box.innerHTML='';if(!list.length)return;
+ list.forEach(d=>{const total=d.total_bytes||0,done=d.downloaded_bytes||0,pct=total?done/total*100:0;const color=d.state==='completed'?'var(--ok)':d.state==='failed'?'var(--bad)':'var(--accent)';
+  const shares=(d.per_path||[]).map((s,i)=>{const share=done?s.rx_bytes/done*100:0;return `<div class="row" style="font-size:12px"><span style="color:${COLORS[i%COLORS.length]}">●</span><span style="min-width:120px">${esc(s.label)}</span><div class="bar" style="flex:1"><i style="width:${share}%;background:${COLORS[i%COLORS.length]}"></i></div><b style="min-width:52px;text-align:right">${share.toFixed(1)}%</b><span class="muted">${fmtRate(s.speed_bps)} · ${esc(t('single'))} ${fmtRate(s.single_stream_speed_bps)}</span></div>`}).join('');
+  const el=document.createElement('div');el.className='card';el.innerHTML=`
+   <div class="row"><span class="chip">${esc(t('state_'+d.state)||esc(d.state))}</span><b class="code" style="flex:1;overflow:hidden;text-overflow:ellipsis">${esc(d.final_url||d.url)}</b><span class="muted">${fmtBytes(done)}${total?' / '+fmtBytes(total):''}</span><b>${fmtRate(d.speed_bps)}</b>${d.eta_secs?`<span class="muted">ETA ${d.eta_secs}s</span>`:''}</div>
+   <div class="bar"><i style="width:${pct}%;background:${color}"></i></div>
+   <div class="muted code">${esc(d.target)} · ${esc(t('chunks'))} ${d.completed_chunks}${d.range_supported?'':' · '+esc(t('single'))}</div>
+   ${shares?`<div style="display:grid;gap:4px">${shares}<div class="muted" style="font-size:12px">${esc(t('single'))}: ${fmtRate(d.single_stream_sum_bps)} · ${esc(t('aggregate'))}: ${fmtRate(d.speed_bps)}</div></div>`:''}
+   ${d.error?`<div style="color:var(--bad)">${esc(d.error)}</div>`:''}
+   <div class="row">${d.state==='downloading'||d.state==='paused'?`<button data-act="pause">${esc(t('pause'))}</button><button data-act="resume">${esc(t('resume'))}</button>`:''}${d.state!=='completed'&&d.state!=='failed'&&d.state!=='cancelled'?`<button class="danger" data-act="cancel">${esc(t('cancel'))}</button>`:''}</div>`;
+  el.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>api('POST',`/api/v1/downloads/${d.id}/${b.dataset.act}`).then(poll).catch(e=>alert(e.message)));box.appendChild(el)})}
+function renderAbout(){const o=overview||{},caps=o.capabilities||{};$('#about').innerHTML=`<div><span>${esc(t('caps'))}</span><br><b>${esc(caps.summary||'')}</b></div><div><span>${esc(t('config'))}</span><br><b class="code">${esc(o.config_path||'')}</b></div><div><span>${esc(t('uptime'))}</span><br><b>${Math.floor(o.uptime_secs||0)}s</b></div>`}
+function drawChart(){const cv=$('#chart'),ctx=cv.getContext('2d');const W=cv.width,H=cv.height;ctx.clearRect(0,0,W,H);const paths=(overview&&overview.paths||[]).filter(p=>!p.exclusion&&p.enabled);const series=paths.map(p=>({id:p.id,color:COLORS[(overview.paths.indexOf(p))%COLORS.length]}));
+ hist.push({t:Date.now(),v:(overview&&overview.total_rx_bps)||0,per:Object.fromEntries(series.map(s=>[s.id,(overview.paths.find(p=>p.id===s.id)||{}).rx_bps||0]))});if(hist.length>histMax)hist.shift();
+ const max=Math.max(1024,...hist.map(h=>Math.max(h.v,...Object.values(h.per))));const x=i=>i/(histMax-1)*W,y=v=>H-6-(v/max)*(H-20);
+ ctx.strokeStyle=getComputedStyle(document.body).getPropertyValue('--line');ctx.beginPath();for(let k=1;k<4;k++){ctx.moveTo(0,H*k/4);ctx.lineTo(W,H*k/4)}ctx.stroke();
+ series.forEach(s=>{ctx.strokeStyle=s.color;ctx.lineWidth=2;ctx.beginPath();let started=false;hist.forEach((h,i)=>{const v=h.per[s.id]||0;if(v>0||started){if(!started){ctx.moveTo(x(i),y(v));started=true}else ctx.lineTo(x(i),y(v))}});ctx.stroke()});
+ ctx.fillStyle=getComputedStyle(document.body).getPropertyValue('--muted');ctx.font='11px system-ui';ctx.fillText(fmtRate(max),6,12)}
+function render(){if(!overview)return;$('#ver').textContent='v'+overview.version;$('#total').textContent=fmtRate(overview.total_rx_bps);$('#totalSub').textContent=`${(overview.paths||[]).filter(p=>!p.exclusion&&p.enabled).length} ${lang==='fa'?'مسیر فعال':'active paths'} · ${esc(policyName(overview.policy))}`;renderPaths();renderProxy();renderDownloads();renderAbout();drawChart()}
+function policyName(v){return{auto:'Auto',balanced:'Balanced',max_throughput:'Max throughput',lowest_latency:'Lowest latency'}[v]||v}
+function renderGate(msg){$('#gate').hidden=false;$('#content').hidden=true;$('#gate').innerHTML=msg}
+async function poll(){if(!token){renderGate(`${esc(t('noToken'))}<span class="code">multinetctl open</span>`);return}try{overview=await api('GET','/api/v1/overview');$('#gate').hidden=true;$('#content').hidden=false;$('#policy').value=overview.policy||'auto';render()}catch(e){renderGate(esc(e.message))}}
+$('#policy').onchange=e=>api('PUT','/api/v1/proxy/policy',{policy:e.target.value}).then(poll).catch(e=>alert(e.message));
+$('#proxyBtn').onclick=()=>{const on=overview&&overview.proxy;api('POST',on?'/api/v1/proxy/disable':'/api/v1/proxy/enable').then(poll).catch(e=>alert(e.message))};
+$('#lang').onchange=e=>{lang=e.target.value;localStorage.setItem('mn_lang',lang);applyLang()};
+$('#theme').onclick=()=>{document.documentElement.classList.toggle('light');localStorage.setItem('mn_theme',document.documentElement.classList.contains('light')?'light':'dark')};
+$('#dlForm').onsubmit=e=>{e.preventDefault();const url=$('#dlUrl').value.trim();if(!url)return;api('POST','/api/v1/downloads',{url,target:$('#dlTarget').value.trim()||null}).then(()=>{$('#dlUrl').value='';poll()}).catch(e=>alert(e.message))};
+if(localStorage.getItem('mn_theme')==='light')document.documentElement.classList.add('light');
+applyLang();poll();setInterval(poll,1000);
+</script>
+</body>
+</html>

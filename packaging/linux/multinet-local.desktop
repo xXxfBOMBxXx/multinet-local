@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=MultiNet Local
+Comment=Link-aware downloader, multipath proxy and failover
+Exec=sh -c 'multinetctl daemon && multinetctl open'
+Icon=multinet-local
+Terminal=false
+Categories=Network;
+Keywords=network;download;proxy;bonding;multinet;

@@ -1,0 +1,11 @@
+routing=metric fault=link file=/lab/norange.bin single_stream=1 size=134217728 bytes binaries=target/release kernel=7.0.0-44-generic date=2026-12-20T01:40:45+03:30
+interface byte counters (kernel /sys, measured independently of the daemon):
+  WAN1 total 32.0 MiB | before fault 31.2 MiB | after restore 0.0 MiB | peak 30.0 MiB/s
+  WAN2 total 128.2 MiB | before fault 0.0 MiB | after restore 115.2 MiB | peak 35.3 MiB/s
+  file 128.0 MiB | download rc=0
+INFO single stream (server ignores Range): WAN1 carried 32.0 MiB, WAN2 128.2 MiB; one TCP connection at a time, so one link at a time
+CHECK failover (download completed despite the fault): PASS
+CHECK single stream restarted on another link (started on WAN1, finished over WAN2): PASS
+CHECK integrity (sha256 equals deterministic lab content): PASS
+   expected 2228b1d9ee4661bae9c0943acb943a4324f12a26b3cc77f49caa2605e6f0dc20
+   actual   2228b1d9ee4661bae9c0943acb943a4324f12a26b3cc77f49caa2605e6f0dc20

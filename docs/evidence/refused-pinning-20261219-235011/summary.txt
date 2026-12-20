@@ -1,0 +1,24 @@
+== kernel pinning simulated as refused (MULTINET_BIND=none) ==
+== paths after 7 s ==
+Wi-Fi  mac-105a95e71878  (wlx105a95e71878, if 27, mac 10:5a:95:e7:18:78)  enabled
+    ip "192.168.1.15"  gateway 192.168.1.1  dns   (system_resolved)
+    kind=wifi driver=rtw88_8821cu bus=usb mtu=1500 independence=independent uplink_group=mac:10:5a:95:e7:18:78
+Tunnel  name-xray_tun  (xray_tun, if 88, mac -)  disabled
+    ip "172.18.0.1", "fc00::172:18:0:1"  gateway   dns   (system_resolved)
+    kind=tunnel driver=- bus=- mtu=4064 independence=tunnel_over_unknown_link uplink_group=tunnel:xray_tun
+Virtual  name-lxcbr0  (lxcbr0, if 3, mac 00:16:3e:00:00:00)  EXCLUDED: link_down
+    ip "10.0.3.1"  gateway   dns   (system_resolved)
+== exit address request ==
+mac-105a95e71878         FAILED: all exit-address services failed
+== SOCKS5 request through the proxy (must NOT answer with the default-route address 86.38.98.67) ==
+curl rc=97
+== HTTP CONNECT request ==
+Use CONNECT; absolute-form HTTP proxying is not supported.curl rc=0
+== download attempt ==
+dl-3fa651b16424e74b0001  failed         0.0%  0 B / ?  0 B/s  range=true  chunks=0  ERROR: no healthy internet path available
+    /home/fbomb/.zcode/workspace/default/.boot/live/dl2/refused.bin
+error: no healthy internet path available
+download rc=1
+== for comparison, the same SOCKS5 request a moment ago with working pinning: 2.177.x.x (Wi-Fi uplink) ==
+== capabilities reported by the API ==
+{"bind_to_device":true,"bind_to_index":false,"icmp_ping":false,"can_manage_routing":false,"raw_privilege":false,"running_as_root":false,"summary":"unprivileged user, SO_BINDTODEVICE disabled (MULTINET_BIND=none): no interface pinning, ICMP ping unavailable (TCP probes only)"}

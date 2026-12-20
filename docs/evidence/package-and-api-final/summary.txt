@@ -1,0 +1,32 @@
+package: /home/fbomb/.zcode/workspace/default/multinet-local/target/packages/multinet-local_0.1.0_amd64.deb
+sha256:  6988cd9d3e2bc1e0d178df07f22f8f9ffc1dac1e62fab458dcb8db3094e6bbab   size: 1810328 bytes
+binaries from the package: multinetd 0.1.0 | multinetctl 0.1.0
+shared libraries: libssl.so.3 libcrypto.so.3 libgcc_s.so.1 libm.so.6 libc.so.6 /lib64/ld-linux-x86-64.so.2 
+-- packaged systemd user unit (hardening lines as shipped)
+PASS  unit state -> active
+PASS  daemon.json mode -> 600
+PASS  API without token -> 401
+PASS  API with foreign Host header -> 403
+PASS  API with token -> 200
+PASS  API with cookie token -> 200
+PASS  dashboard page with token -> 200 text/html; charset=utf-8
+PASS  SSE event stream starts with -> data:
+PASS  sockets are loopback only -> 0
+capabilities: {"bind_to_device":true,"bind_to_index":false,"icmp_ping":false,"can_manage_routing":false,"raw_privilege":false,"running_as_root":false,"summary":"unprivileged user, SO_BINDTODEVICE, ICMP ping unavailable (TCP probes onl
+paths: 1 enabled, 2 excluded
+-- live network through the pinned interface
+exit address via the pinned path: mac-105a95e71878         ["213.254.175.29"] 
+PASS  exit address lookup answered
+SOCKS5 127.0.0.1:11080 -> 213.254.175.74
+HTTP CONNECT 127.0.0.1:13128 -> 213.254.175.163
+PASS  SOCKS5 CONNECT (remote DNS, TLS) works
+PASS  HTTP CONNECT works
+PASS  engine download: /home/fbomb/.local/state/multinet-local/downloads/probe-file
+PASS  unit after stop -> inactive
+PASS  daemon.json removed on shutdown -> removed
+PASS  processes left -> 0
+PASS  ERROR/SIGSYS lines in the unit journal -> 0
+-- negative: state directory outside the unit's writable paths
+PASS  read-only state refused with a clear message: Error: cannot write the daemon info file /run/user/1000/multinet-verify.xVfqUU/outside-state/daemon.json: Read-only file system (os error 30). The sta…
+
+RESULT: all checks passed

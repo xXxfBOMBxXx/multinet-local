@@ -1,0 +1,11 @@
+2026-12-19T20:22:19.174699Z  INFO multinetd starting version="0.1.0" capabilities=unprivileged user, SO_BINDTODEVICE, ICMP ping unavailable (TCP probes only)
+multinetd 0.1.0 on 127.0.0.1:17997 (pid 283469)
+Web UI: http://127.0.0.1:17997/?token=<redacted>
+CLI:   multinetctl status
+2026-12-19T20:22:19.178793Z  INFO path discovered path=Wi-Fi interface=wlx105a95e71878 enabled=true independence=Independent
+2026-12-19T20:22:19.178819Z  INFO path discovered path=Tunnel interface=xray_tun enabled=false independence=TunnelOverUnknownLink
+2026-12-19T20:22:22.504844Z  INFO proxy listening socks=Some(Ok(127.0.0.1:11080)) http=Some(Ok(127.0.0.1:13128)) policy=Auto
+2026-12-19T20:22:34.620719Z  INFO download started url=http://ir.archive.ubuntu.com/ubuntu/ls-lR.gz range=true total=Some(40907896)
+2026-12-19T20:23:31.729824Z  INFO download completed target=/home/fbomb/.zcode/workspace/default/.boot/live/dl3/ls-lR.gz bytes=40907896
+2026-12-19T20:23:32.591305Z  INFO shutting down
+2026-12-19T20:23:32.591349Z  INFO proxy stopped

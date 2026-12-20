@@ -1,0 +1,38 @@
+# MultiNet Local runs as the logged-in user: interface pinning needs no privileges.
+[Unit]
+Description=MultiNet Local (link-aware download engine, multipath proxy, failover)
+Documentation=file:/usr/share/doc/multinet-local/README.md
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/multinetd
+Restart=on-failure
+RestartSec=2
+NoNewPrivileges=yes
+PrivateTmp=yes
+# Read-only everywhere except the daemon's own state, config and the download folder.
+ProtectSystem=strict
+ProtectHome=read-only
+StateDirectory=multinet-local
+ReadWritePaths=-%h/.config/multinet-local -%h/Downloads
+UMask=0077
+# Nothing below is needed by the daemon; all of it is enforced for user units too (checked:
+# with these lines in place a state directory outside ReadWritePaths fails with EROFS).
+PrivateDevices=yes
+ProtectClock=yes
+ProtectKernelLogs=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+ProtectHostname=yes
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+
+[Install]
+WantedBy=default.target

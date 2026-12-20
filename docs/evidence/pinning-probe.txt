@@ -1,0 +1,7 @@
+interface wlx105a95e71878 index 27 address 192.168.1.15; capabilities: 0000000000000000
+0. plain socket (system default)             exit=86.38.98.67
+1. bind source only                          exit=86.38.98.67
+2. IP_UNICAST_IF network order               exit=86.38.98.67
+3. IP_UNICAST_IF network order + bind source exit=86.38.98.67
+4. IP_UNICAST_IF host order                  setsockopt failed: [Errno 99] Cannot assign requested address
+5. SO_BINDTODEVICE (as this user)            exit=2.177.35.21

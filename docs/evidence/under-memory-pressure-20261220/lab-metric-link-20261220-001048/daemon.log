@@ -1,0 +1,12 @@
+2026-12-19T20:40:11.266102Z  WARN config file is readable by other users (mode 0664); saving it will tighten permissions
+2026-12-19T20:40:11.266719Z  INFO multinetd starting version="0.1.0" capabilities=root, SO_BINDTODEVICE, ICMP ping unavailable (TCP probes only)
+multinetd 0.1.0 on 127.0.0.1:17991 (pid 291784)
+Web UI: http://127.0.0.1:17991/?token=<redacted>
+CLI:   multinetctl status
+2026-12-19T20:40:11.268887Z  INFO path discovered path=Virtual 1 interface=eth-wan1 enabled=true independence=Independent
+2026-12-19T20:40:11.268901Z  INFO path discovered path=Virtual 2 interface=eth-wan2 enabled=true independence=Independent
+2026-12-19T20:40:29.670048Z  INFO download started url=http://203.0.113.10:8000/lab/file.bin?size=536870912 range=true total=Some(536870912)
+2026-12-19T20:40:33.768221Z  INFO path discovered path=Virtual 2 interface=eth-wan2 enabled=true independence=Independent
+2026-12-19T20:40:36.769119Z  INFO path discovered path=Virtual 1 interface=eth-wan1 enabled=true independence=Independent
+2026-12-19T20:40:36.769153Z  INFO path discovered path=Virtual 2 interface=eth-wan2 enabled=true independence=Independent
+2026-12-19T20:40:47.741639Z  INFO download completed target=/tmp/multinet-lab.USQsox/out/file.bin bytes=536870912

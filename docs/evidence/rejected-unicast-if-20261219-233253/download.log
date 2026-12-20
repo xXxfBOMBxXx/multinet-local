@@ -1,0 +1,6 @@
+started dl-91c6fcfe6616865a0001
+probing        0.0%  0 B / ?   0 B/s   probing        0.0%  0 B / ?   0 B/s   probing        0.0%  0 B / ?   0 B/s   downloading    0.0%  0 B / 29 B   0 B/s   completed    100.0%  29 B / 29 B   0 B/s   
+dl-91c6fcfe6616865a0001  completed    100.0%  29 B / 29 B  0 B/s  range=true  chunks=1
+    /home/fbomb/.zcode/workspace/default/.boot/live/dl2/ls-lR.gz
+    Wi-Fi                  100.0%          29 B         0 B/s  peak-single        0 B/s  chunks=1 errors=0
+    sum of single-connection speeds: 0 B/s   aggregate: 0 B/s
